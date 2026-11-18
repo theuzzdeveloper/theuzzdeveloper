@@ -2,54 +2,46 @@
 
 # Matheus Nascimento
 ### Desenvolvedor Backend
-</div>
 
-<br>
+</div>
 
 ## Sobre mim
 
-Opa, eai! Sou o **Matheus Nascimento**, **desenvolvedor backend** desde **2023**. Gosto de transformar ideias em software, criando APIs, aplicações desktop e aplicações web. Meu foco é desenvolver, corrigir e planejar sistemas de forma rápida, estável e escalável, sempre buscando escrever código limpo e de fácil manutenção. Minha linguagem favorita é o Java
+Sou desenvolvedor backend desde 2023. Trabalho com APIs, aplicações web e desktop, com foco em código organizado, estabilidade e facilidade de manutenção. Java é minha linguagem favorita. Gosto de entender como os sistemas funcionam, resolver problemas e desenvolver meus próprios projetos.
 
----
+## Tecnologias
 
-## Tecnologias que uso
 <div align="center">
 
 ### Linguagens
 
-<img src="https://skillicons.dev/icons?i=python,java,javascript,typescript,cs,lua&perline=10"/>
+<img src="https://skillicons.dev/icons?i=python,java,javascript,typescript,cs,lua&perline=10" alt="Python, Java, JavaScript, TypeScript, C# e Lua"/>
 
-### Frameworks e Banco de Dados
+### Frameworks e bancos de dados
 
-<img src="https://skillicons.dev/icons?i=nodejs,flask,mysql,postgres,sqlite,qt&perline=10"/>
+<img src="https://skillicons.dev/icons?i=nodejs,flask,mysql,postgres,sqlite,qt&perline=10" alt="Node.js, Flask, MySQL, PostgreSQL, SQLite e Qt"/>
 
 ### Ferramentas
 
-<img src="https://skillicons.dev/icons?i=git,github,linux,arch,vscode,postman,maven,gradle&perline=10"/>
+<img src="https://skillicons.dev/icons?i=git,github,linux,arch,vscode,postman,maven,gradle&perline=10" alt="Git, GitHub, Linux, Arch Linux, VS Code, Postman, Maven e Gradle"/>
 
 </div>
 
----
+## Projetos em destaque
 
-# Repositórios em destaque
+### [Bytro Agent CLI](https://github.com/theuzzdeveloper/bytro-agent-cli)
 
-> Por enquanto eu tenho um único projeto grande. Prefiro ter menos de 3 projetos bons do que ter mais de 3 ruins!
-
-1. ### [MoonGUI](https://github.com/mazinn444/MoonGUI)
-   - É basicamente um framework Java que atua como um "compilador" para Lua para que tal linguagem consiga ter suporte a desenvolvimento UI de forma simples. O projeto ainda está em desenvolvimento e pode conter bugs!
+Agente de IA para terminal, desenvolvido em Python com Textual, para auxiliar em tarefas de programação.
 
 ---
 
-## Contatos
+### [MoonGUI](https://github.com/mazinn444/MoonGUI)
 
-<div align="center">
+Framework desenvolvido em Java para facilitar a criação de interfaces gráficas com Lua. O projeto está em desenvolvimento e pode apresentar bugs e mudanças na API.
+## Contato
 
- Me chame se quiser criar algum projeto junto!
+Estou aberto a trocar ideias e colaborar em projetos.
 
 <a href="https://discord.com/users/751225913601163344">
-  <img src="https://img.shields.io/badge/@theuuuz.-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord">
+  <img src="https://img.shields.io/badge/@theuuuz.-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Contato pelo Discord">
 </a>
-
-</div>
-
-</div>
