@@ -30,11 +30,15 @@ Agente de IA para programação no terminal. Permite conversar com diferentes pr
 
 `Python` `Textual` `CLI`
 
+[![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/bytro-agent-cli/main?style=flat-square&logo=github&label=%C3%BAltimo%20commit&color=7c3aed)](https://github.com/theuzzdeveloper/bytro-agent-cli/commits/main/)
+
 ### [MoonGUI](https://github.com/theuzzdeveloper/MoonGUI)
 
 Framework em Java que permite criar interfaces gráficas para aplicações em Lua usando JavaFX.
 
 `Java` `JavaFX` `Lua`
+
+[![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/MoonGUI/main?style=flat-square&logo=github&label=%C3%BAltimo%20commit&color=7c3aed)](https://github.com/theuzzdeveloper/MoonGUI/commits/main/)
 
 ## Contato
 
