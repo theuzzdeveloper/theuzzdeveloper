@@ -1,47 +1,44 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
+  <img alt="Matheus Nascimento · Software Engineering · Backend" src="assets/banner-dark.png" width="100%">
+</picture>
 
-# Matheus Nascimento
-### Desenvolvedor Backend
+<p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
 
-</div>
+Sou desenvolvedor backend desde 2023. Trabalho com APIs e aplicações web e desktop. Java é minha linguagem favorita e, com Python, desenvolvo ferramentas de terminal e serviços web.
 
-## Sobre mim
-
-Sou desenvolvedor backend desde 2023. Trabalho com APIs, aplicações web e desktop, com foco em código organizado, estabilidade e facilidade de manutenção. Java é minha linguagem favorita. Gosto de entender como os sistemas funcionam, resolver problemas e desenvolver meus próprios projetos.
+**Em desenvolvimento** · [Bytro Agent CLI](https://github.com/theuzzdeveloper/bytro-agent-cli), um agente de IA para trabalhar com código direto no terminal.
 
 ## Tecnologias
 
-<div align="center">
-
-### Linguagens
-
-<img src="https://skillicons.dev/icons?i=python,java,javascript,typescript,cs,lua&perline=10" alt="Python, Java, JavaScript, TypeScript, C# e Lua"/>
-
-### Frameworks e bancos de dados
-
-<img src="https://skillicons.dev/icons?i=nodejs,flask,mysql,postgres,sqlite,qt&perline=10" alt="Node.js, Flask, MySQL, PostgreSQL, SQLite e Qt"/>
-
-### Ferramentas
-
-<img src="https://skillicons.dev/icons?i=git,github,linux,arch,vscode,postman,maven,gradle&perline=10" alt="Git, GitHub, Linux, Arch Linux, VS Code, Postman, Maven e Gradle"/>
-
-</div>
+| Área | Tecnologias |
+| :--- | :--- |
+| Linguagens | Java, Python, JavaScript, TypeScript e Lua |
+| Backend e interfaces | Flask, Node.js, APIs REST, JWT, Textual e JavaFX |
+| Bancos de dados | PostgreSQL, MySQL e SQLite |
+| Ferramentas | Git, GitHub, Linux, Maven, Gradle e Postman |
 
 ## Projetos em destaque
 
 ### [Bytro Agent CLI](https://github.com/theuzzdeveloper/bytro-agent-cli)
 
-Agente de IA para terminal, desenvolvido em Python com Textual, para auxiliar em tarefas de programação.
+Agente de IA para programação no terminal. Permite conversar com diferentes provedores de IA, ler arquivos e aprovar alterações no projeto pela própria interface.
 
----
+`Python` `Textual` `CLI`
 
-### [MoonGUI](https://github.com/mazinn444/MoonGUI)
+### [Nexa Play](https://github.com/devtheuzz/tcc-dev)
 
-Framework desenvolvido em Java para facilitar a criação de interfaces gráficas com Lua. O projeto está em desenvolvimento e pode apresentar bugs e mudanças na API.
+Plataforma que conecta um jogo em Unity a uma API REST. O backend autentica jogadores e registra o progresso usado no ranking.
+
+`Python` `Flask` `SQLite` `JWT` `Unity`
+
+### [MoonGUI](https://github.com/theuzzdeveloper/MoonGUI)
+
+Framework em Java que permite criar interfaces gráficas para aplicações em Lua usando JavaFX.
+
+`Java` `JavaFX` `Lua`
+
 ## Contato
 
-Estou aberto a trocar ideias e colaborar em projetos.
-
-<a href="https://discord.com/users/751225913601163344">
-  <img src="https://img.shields.io/badge/@theuuuz.-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Contato pelo Discord">
-</a>
+[LinkedIn](https://www.linkedin.com/in/theusnascimento/) · [Discord](https://discord.com/users/751225913601163344)
