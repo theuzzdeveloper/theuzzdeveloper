@@ -27,12 +27,6 @@ Agente de IA para programação no terminal. Permite conversar com diferentes pr
 
 `Python` `Textual` `CLI`
 
-### [Nexa Play](https://github.com/devtheuzz/tcc-dev)
-
-Plataforma que conecta um jogo em Unity a uma API REST. O backend autentica jogadores e registra o progresso usado no ranking.
-
-`Python` `Flask` `SQLite` `JWT` `Unity`
-
 ### [MoonGUI](https://github.com/theuzzdeveloper/MoonGUI)
 
 Framework em Java que permite criar interfaces gráficas para aplicações em Lua usando JavaFX.
