@@ -14,10 +14,13 @@ Sou desenvolvedor backend desde 2023. Trabalho com APIs e aplicações web e des
 
 | Área | Tecnologias |
 | :--- | :--- |
-| Linguagens | Java, Python, JavaScript, TypeScript e Lua |
-| Backend e interfaces | Flask, Node.js, APIs REST, JWT, Textual e JavaFX |
-| Bancos de dados | PostgreSQL, MySQL e SQLite |
-| Ferramentas | Git, GitHub, Linux, Maven, Gradle e Postman |
+| Linguagens | Java, Python, JavaScript, TypeScript, C# e Lua |
+| Backend e APIs | Spring Boot, Flask, Node.js, APIs REST e autenticação com JWT |
+| Bancos de dados | SQL, PostgreSQL, MySQL e SQLite |
+| Interfaces e terminal | Qt, JavaFX e Textual |
+| Build e ferramentas | Maven, Gradle, VS Code e Postman |
+| Controle de versão | Git e GitHub |
+| Sistema | Linux, incluindo Arch Linux |
 
 ## Projetos em destaque
 
