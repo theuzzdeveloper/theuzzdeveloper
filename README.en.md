@@ -32,12 +32,6 @@ An AI coding agent for the terminal. You can chat with different AI providers, r
 
 [![Last commit](https://img.shields.io/github/last-commit/theuzzdeveloper/bytro-agent-cli/main?style=flat-square&logo=github&label=last%20commit&color=7c3aed)](https://github.com/theuzzdeveloper/bytro-agent-cli/commits/main/)
 
-### [Nexa Play](https://github.com/devtheuzz/tcc-dev)
-
-A platform that connects a Unity game to a REST API. The backend authenticates players and tracks the progress used in the leaderboard.
-
-`Python` `Flask` `SQLite` `JWT` `Unity`
-
 ### [MoonGUI](https://github.com/theuzzdeveloper/MoonGUI)
 
 A Java framework for building graphical interfaces for Lua applications with JavaFX.
