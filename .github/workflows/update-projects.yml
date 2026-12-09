@@ -3,13 +3,13 @@ name: Update Projects
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
-    branches:
-      - main
     paths:
-      - ".github/workflows/update-projects.yml"
+      - 'README.md'
+      - 'README.en.md'
+      - '.github/workflows/update-projects.yml'
 
 permissions:
   contents: write
@@ -20,231 +20,292 @@ concurrency:
 
 jobs:
   update-projects:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate projects
+      - name: Generate project sections
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
           PROFILE_REPO: ${{ github.repository }}
         shell: bash
         run: |
           python3 <<'PY'
-          import os
-          import json
           import html
+          import json
+          import os
           import re
           import subprocess
 
           from pathlib import Path
           from urllib.parse import quote, urlencode
 
-          OWNER = os.environ["OWNER"]
-          PROFILE_REPO = os.environ["PROFILE_REPO"]
+          START = '<!-- PROJECTS:START -->'
+          END = '<!-- PROJECTS:END -->'
 
-          INCLUDE_FORKS = False
+          OWNER = os.environ['OWNER']
+          PROFILE_REPO = os.environ['PROFILE_REPO'].casefold()
+
+          INCLUDE_FORKS = True
           INCLUDE_ARCHIVED = True
 
-          START = "<!-- PROJECTS:START -->"
-          END = "<!-- PROJECTS:END -->"
-
           def api(endpoint, paginate=False):
-              command = ["gh", "api", endpoint]
+              command = ['gh', 'api', endpoint]
 
               if paginate:
-                  command.extend(["--paginate", "--slurp"])
+                  command += ['--paginate', '--slurp']
 
-              response = subprocess.check_output(
-                  command,
-                  text=True
+              return json.loads(
+                  subprocess.check_output(command, text=True)
               )
 
-              return json.loads(response)
+          def plain(text):
+              return ' '.join(text.split())
 
-          def escape(text):
-              text = html.escape(" ".join(text.split()))
+          def markdown(text):
+              text = html.escape(plain(text), quote=False)
+
               return re.sub(
-                  r"([\\`*_\[\]~])",
-                  r"\\\1",
+                  r'([\\`*_{}\[\]()#+.!|~\-])',
+                  r'\\\1',
                   text
               )
 
-          pages = api(
-              f"/users/{OWNER}/repos"
-              "?type=owner&sort=pushed"
-              "&direction=desc&per_page=100",
-              paginate=True
-          )
-
-          repositories = [
-              repo
-              for page in pages
-              for repo in page
-              if not repo["private"]
-              and repo["full_name"].lower() != PROFILE_REPO.lower()
-              and (INCLUDE_FORKS or not repo["fork"])
-              and (INCLUDE_ARCHIVED or not repo["archived"])
-          ]
-
-          repositories.sort(
-              key=lambda repo: repo.get("pushed_at") or "",
-              reverse=True
-          )
-
-          projects = []
-
-          for repo in repositories:
-              name = repo["name"]
-              full_name = repo["full_name"]
-              url = repo["html_url"]
-
-              languages = api(
-                  f"/repos/{full_name}/languages"
+          def get_projects():
+              pages = api(
+                  f'/users/{quote(OWNER, safe="")}/repos'
+                  '?type=owner&sort=pushed'
+                  '&direction=desc&per_page=100',
+                  paginate=True
               )
 
-              languages = sorted(
-                  languages,
-                  key=languages.get,
+              repositories = [
+                  repo
+                  for page in pages
+                  for repo in page
+                  if repo.get('private') is False
+                  and repo.get('visibility', 'public') == 'public'
+                  and repo['full_name'].casefold() != PROFILE_REPO
+                  and (INCLUDE_FORKS or not repo['fork'])
+                  and (INCLUDE_ARCHIVED or not repo['archived'])
+              ]
+
+              repositories.sort(
+                  key=lambda repo: (
+                      repo.get('pushed_at') or '',
+                      repo['name']
+                  ),
                   reverse=True
               )
 
-              projects.append({
-                  "name": name,
-                  "full_name": full_name,
-                  "url": url,
-                  "description": repo["description"],
-                  "languages": languages,
-                  "stars": repo["stargazers_count"],
-                  "forks": repo["forks_count"],
-                  "archived": repo["archived"]
-              })
+              for repo in repositories:
+                  full_name = quote(repo['full_name'], safe='/')
 
-          def generate(english=False):
-              sections = []
-
-              for project in projects:
-                  name = escape(project["name"])
-                  url = project["url"]
-                  full_name = project["full_name"]
-
-                  description = project["description"] or (
-                      "No description provided."
-                      if english else
-                      "Nenhuma descrição disponível."
+                  languages = api(
+                      f'/repos/{full_name}/languages'
                   )
 
-                  label = (
-                      "Last commit"
-                      if english else
-                      "Último commit"
+                  repo['languages'] = sorted(
+                      languages,
+                      key=languages.get,
+                      reverse=True
                   )
 
-                  parameters = urlencode({
-                      "style": "flat-square",
-                      "logo": "github",
-                      "label": label,
-                      "color": "7c3aed"
+              return repositories
+
+          def render(projects, english=False):
+              def t(pt, en):
+                  return en if english else pt
+
+              count = len(projects)
+
+              stars = sum(
+                  repo['stargazers_count']
+                  for repo in projects
+              )
+
+              forks = sum(
+                  repo['forks_count']
+                  for repo in projects
+              )
+
+              blocks = [
+                  f"| {t('Repositórios públicos', 'Public repositories')} | {t('Estrelas', 'Stars')} | Forks |",
+                  '| :---: | :---: | :---: |',
+                  f'| **{count}** | **{stars}** | **{forks}** |'
+              ]
+
+              if not projects:
+                  blocks += [
+                      '',
+                      t(
+                          '*Nenhum projeto público encontrado.*',
+                          '*No public projects found.*'
+                      )
+                  ]
+
+                  return '\n'.join(blocks)
+
+              for repo in projects:
+                  full_name = quote(repo['full_name'], safe='/')
+                  url = repo['html_url']
+                  name = html.escape(repo['name'])
+
+                  language = html.escape(
+                      repo.get('language') or t(
+                          'Sem linguagem definida',
+                          'No language detected'
+                      )
+                  )
+
+                  flags = []
+
+                  if repo['fork']:
+                      flags.append('Fork')
+
+                  if repo['archived']:
+                      flags.append(t('Arquivado', 'Archived'))
+
+                  suffix = (
+                      ' · ' + ' · '.join(flags)
+                      if flags else ''
+                  )
+
+                  label = t('Último commit', 'Last commit')
+
+                  params = urlencode({
+                      'style': 'flat-square',
+                      'logo': 'github',
+                      'label': label,
+                      'color': '7c3aed'
                   })
 
                   badge = (
-                      "https://img.shields.io/github/"
-                      f"last-commit/{quote(full_name, safe='/')}"
-                      f"?{parameters}"
+                      'https://img.shields.io/github/'
+                      f'last-commit/{full_name}?{params}'
                   )
 
+                  description = markdown(
+                      repo.get('description') or t(
+                          'Nenhuma descrição disponível.',
+                          'No description available.'
+                      )
+                  )
+
+                  languages = ' '.join(
+                      f'`{lang}`'
+                      for lang in repo['languages']
+                  )
+
+                  links = (
+                      f"[**{t('Abrir repositório', 'Open repository')}**]({url})"
+                  )
+
+                  if repo.get('has_issues'):
+                      links += f' · [Issues]({url}/issues)'
+
                   lines = [
-                      f"### [{name}]({url})",
-                      "",
-                      escape(description),
-                      ""
+                      '',
+                      '<details>',
+                      f'<summary><strong>{name}</strong> · {language} · ⭐ {repo["stargazers_count"]}{suffix}</summary>',
+                      '',
+                      description,
+                      ''
                   ]
 
-                  if project["languages"]:
-                      tags = " ".join(
-                          f"`{language}`"
-                          for language in project["languages"]
+                  if languages:
+                      lines += [languages, '']
+
+                  lines += [
+                      f'⭐ {repo["stargazers_count"]} · Forks: {repo["forks_count"]}',
+                      ''
+                  ]
+
+                  if repo.get('size', 0) > 0:
+                      branch = quote(
+                          repo['default_branch'],
+                          safe='/'
                       )
 
-                      lines.extend([tags, ""])
+                      lines += [
+                          f'[![{label}]({badge})]({url}/commits/{branch}/)',
+                          ''
+                      ]
 
-                  lines.extend([
-                      f"⭐ {project['stars']} · "
-                      f"🍴 {project['forks']}",
-                      "",
-                      f"[![{label}]({badge})]({url})"
-                  ])
+                  lines += [
+                      links,
+                      '',
+                      '</details>'
+                  ]
 
-                  if project["archived"]:
-                      lines.extend([
-                          "",
-                          "*Archived*" if english
-                          else "*Arquivado*"
-                      ])
+                  blocks.extend(lines)
 
-                  sections.append("\n".join(lines))
+              return '\n'.join(blocks)
 
-              return "\n\n".join(sections) or (
-                  "No public projects found."
-                  if english else
-                  "Nenhum projeto público encontrado."
-              )
+          def updated_text(path, projects, english):
+              content = path.read_text(encoding='utf-8')
 
-          def update_readme(filename, english=False):
-              path = Path(filename)
+              if content.count(START) != 1 or content.count(END) != 1:
+                  raise ValueError(
+                      f'Invalid project markers in {path}'
+                  )
 
-              if not path.exists():
-                  return
+              before, rest = content.split(START, 1)
 
-              content = path.read_text(encoding="utf-8")
+              if END not in rest:
+                  raise ValueError(
+                      f'Invalid project marker order in {path}'
+                  )
 
-              if START not in content or END not in content:
-                  print(f"Skipping {filename}: markers not found.")
-                  return
+              _, after = rest.split(END, 1)
 
-              before, remaining = content.split(START, 1)
-              _, after = remaining.split(END, 1)
-
-              updated = (
+              return (
                   before
                   + START
-                  + "\n\n"
-                  + generate(english)
-                  + "\n\n"
+                  + '\n\n'
+                  + render(projects, english)
+                  + '\n\n'
                   + END
                   + after
               )
 
-              if content != updated:
-                  path.write_text(updated, encoding="utf-8")
-                  print(f"Updated: {filename}")
+          projects = get_projects()
 
-          update_readme("README.md")
-          update_readme("README.en.md", english=True)
+          files = [
+              (Path('README.md'), False),
+              (Path('README.en.md'), True)
+          ]
 
-          print(f"Public projects found: {len(projects)}")
+          updates = [
+              (path, updated_text(path, projects, english))
+              for path, english in files
+          ]
+
+          for path, content in updates:
+              if path.read_text(encoding='utf-8') != content:
+                  path.write_text(content, encoding='utf-8')
+                  print(f'Updated {path}')
+
+          print(f'Public repositories: {len(projects)}')
           PY
 
       - name: Commit and push changes
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git add README.md
-
-          if [ -f README.en.md ]; then
-            git add README.en.md
-          fi
+          git add README.md README.en.md
 
           if git diff --cached --quiet; then
-            echo "No changes detected."
+            echo 'No changes detected.'
             exit 0
           fi
 
-          git commit -m "docs: automatically update public projects"
+          git commit -m 'docs: update public projects'
           git push
