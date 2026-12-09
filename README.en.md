@@ -1,45 +1,97 @@
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
   <img alt="Matheus Nascimento · Software Engineering · Backend" src="assets/banner-dark.png" width="100%">
 </picture>
 
-<p align="right"><a href="README.md">Português</a> · <strong>English</strong></p>
+<p align="right">
+  <a href="README.md">Português</a> · <strong>English</strong>
+</p>
 
-I've been a backend developer since 2023. I work on APIs, web apps, and desktop apps. Java is my favorite language, and I use Python to build command-line tools and web services.
+<p align="center">
+  <a href="#about">About</a> &nbsp;·&nbsp;
+  <a href="#technologies">Technologies</a> &nbsp;·&nbsp;
+  <a href="#projects">Projects</a> &nbsp;·&nbsp;
+  <a href="#contact">Contact</a>
+</p>
 
-**Currently building** · [Bytro Agent CLI](https://github.com/theuzzdeveloper/bytro-agent-cli), an AI coding agent that runs in the terminal.
+## About
+
+I've been a backend developer since 2023. I work on APIs, web applications, and desktop software, with a focus on clean, maintainable code and performance.
+
+Java is my favorite programming language. I also use Python to build terminal tools, web services, and automation scripts.
+
+`Backend Development` `Software Engineering` `Open Source`
 
 ## Technologies
+
+<details open>
+<summary><strong>Languages and backend</strong></summary>
 
 | Area | Technologies |
 | :--- | :--- |
 | Languages | Java, Python, JavaScript, TypeScript, C#, and Lua |
-| Backend and APIs | Spring Boot, Flask, Node.js, REST APIs, and JWT authentication |
-| Databases | SQL, PostgreSQL, MySQL, and SQLite |
-| Desktop and terminal UIs | Qt, JavaFX, and Textual |
-| Build and development tools | Maven, Gradle, VS Code, and Postman |
+| Frameworks and runtimes | Spring Boot, Flask, and Node.js |
+| APIs and authentication | REST and JWT |
+
+</details>
+
+<details>
+<summary><strong>Databases</strong></summary>
+
+| Area | Technologies |
+| :--- | :--- |
+| Query language | SQL |
+| Relational databases | PostgreSQL, MySQL, and SQLite |
+
+</details>
+
+<details>
+<summary><strong>Desktop and terminal</strong></summary>
+
+| Area | Technologies |
+| :--- | :--- |
+| Graphical interfaces | Qt and JavaFX |
+| Terminal interfaces | Textual |
+
+</details>
+
+<details>
+<summary><strong>Tools and environment</strong></summary>
+
+| Area | Technologies |
+| :--- | :--- |
+| Build tools | Maven and Gradle |
+| Development tools | VS Code and Postman |
 | Version control | Git and GitHub |
 | Operating system | Linux, including Arch Linux |
 
-## Featured projects
+</details>
 
-### [Bytro Agent CLI](https://github.com/theuzzdeveloper/bytro-agent-cli)
+## Projects
 
-An AI coding agent for the terminal. You can chat with different AI providers, read files, and approve project edits from the terminal interface.
+My public repositories, sorted by most recent activity. Click a project name to view its details.
 
-`Python` `Textual` `CLI`
+<!-- PROJECTS:START -->
 
-[![Last commit](https://img.shields.io/github/last-commit/theuzzdeveloper/bytro-agent-cli/main?style=flat-square&logo=github&label=last%20commit&color=7c3aed)](https://github.com/theuzzdeveloper/bytro-agent-cli/commits/main/)
+*The project list will be generated automatically by GitHub Actions.*
 
-### [MoonGUI](https://github.com/theuzzdeveloper/MoonGUI)
+<!-- PROJECTS:END -->
 
-A Java framework for building graphical interfaces for Lua applications with JavaFX.
-
-`Java` `JavaFX` `Lua`
-
-[![Last commit](https://img.shields.io/github/last-commit/theuzzdeveloper/MoonGUI/main?style=flat-square&logo=github&label=last%20commit&color=7c3aed)](https://github.com/theuzzdeveloper/MoonGUI/commits/main/)
+<sub>Projects are automatically updated every 6 hours by GitHub Actions.</sub>
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/theusnascimento/) · [Discord](https://discord.com/users/751225913601163344)
+<p>
+  <a href="https://www.linkedin.com/in/theusnascimento/">
+    <img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white">
+  </a>
+  <a href="https://discord.com/users/751225913601163344">
+    <img alt="Discord" src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white">
+  </a>
+</p>
+
+<p align="right">
+  <a href="#about">Back to top ↑</a>
+</p>
