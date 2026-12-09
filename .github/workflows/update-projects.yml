@@ -1,0 +1,250 @@
+
+name: Update Projects
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-projects.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-projects
+  cancel-in-progress: false
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate projects
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          PROFILE_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import html
+          import re
+          import subprocess
+
+          from pathlib import Path
+          from urllib.parse import quote, urlencode
+
+          OWNER = os.environ["OWNER"]
+          PROFILE_REPO = os.environ["PROFILE_REPO"]
+
+          INCLUDE_FORKS = False
+          INCLUDE_ARCHIVED = True
+
+          START = "<!-- PROJECTS:START -->"
+          END = "<!-- PROJECTS:END -->"
+
+          def api(endpoint, paginate=False):
+              command = ["gh", "api", endpoint]
+
+              if paginate:
+                  command.extend(["--paginate", "--slurp"])
+
+              response = subprocess.check_output(
+                  command,
+                  text=True
+              )
+
+              return json.loads(response)
+
+          def escape(text):
+              text = html.escape(" ".join(text.split()))
+              return re.sub(
+                  r"([\\`*_\[\]~])",
+                  r"\\\1",
+                  text
+              )
+
+          pages = api(
+              f"/users/{OWNER}/repos"
+              "?type=owner&sort=pushed"
+              "&direction=desc&per_page=100",
+              paginate=True
+          )
+
+          repositories = [
+              repo
+              for page in pages
+              for repo in page
+              if not repo["private"]
+              and repo["full_name"].lower() != PROFILE_REPO.lower()
+              and (INCLUDE_FORKS or not repo["fork"])
+              and (INCLUDE_ARCHIVED or not repo["archived"])
+          ]
+
+          repositories.sort(
+              key=lambda repo: repo.get("pushed_at") or "",
+              reverse=True
+          )
+
+          projects = []
+
+          for repo in repositories:
+              name = repo["name"]
+              full_name = repo["full_name"]
+              url = repo["html_url"]
+
+              languages = api(
+                  f"/repos/{full_name}/languages"
+              )
+
+              languages = sorted(
+                  languages,
+                  key=languages.get,
+                  reverse=True
+              )
+
+              projects.append({
+                  "name": name,
+                  "full_name": full_name,
+                  "url": url,
+                  "description": repo["description"],
+                  "languages": languages,
+                  "stars": repo["stargazers_count"],
+                  "forks": repo["forks_count"],
+                  "archived": repo["archived"]
+              })
+
+          def generate(english=False):
+              sections = []
+
+              for project in projects:
+                  name = escape(project["name"])
+                  url = project["url"]
+                  full_name = project["full_name"]
+
+                  description = project["description"] or (
+                      "No description provided."
+                      if english else
+                      "Nenhuma descrição disponível."
+                  )
+
+                  label = (
+                      "Last commit"
+                      if english else
+                      "Último commit"
+                  )
+
+                  parameters = urlencode({
+                      "style": "flat-square",
+                      "logo": "github",
+                      "label": label,
+                      "color": "7c3aed"
+                  })
+
+                  badge = (
+                      "https://img.shields.io/github/"
+                      f"last-commit/{quote(full_name, safe='/')}"
+                      f"?{parameters}"
+                  )
+
+                  lines = [
+                      f"### [{name}]({url})",
+                      "",
+                      escape(description),
+                      ""
+                  ]
+
+                  if project["languages"]:
+                      tags = " ".join(
+                          f"`{language}`"
+                          for language in project["languages"]
+                      )
+
+                      lines.extend([tags, ""])
+
+                  lines.extend([
+                      f"⭐ {project['stars']} · "
+                      f"🍴 {project['forks']}",
+                      "",
+                      f"[![{label}]({badge})]({url})"
+                  ])
+
+                  if project["archived"]:
+                      lines.extend([
+                          "",
+                          "*Archived*" if english
+                          else "*Arquivado*"
+                      ])
+
+                  sections.append("\n".join(lines))
+
+              return "\n\n".join(sections) or (
+                  "No public projects found."
+                  if english else
+                  "Nenhum projeto público encontrado."
+              )
+
+          def update_readme(filename, english=False):
+              path = Path(filename)
+
+              if not path.exists():
+                  return
+
+              content = path.read_text(encoding="utf-8")
+
+              if START not in content or END not in content:
+                  print(f"Skipping {filename}: markers not found.")
+                  return
+
+              before, remaining = content.split(START, 1)
+              _, after = remaining.split(END, 1)
+
+              updated = (
+                  before
+                  + START
+                  + "\n\n"
+                  + generate(english)
+                  + "\n\n"
+                  + END
+                  + after
+              )
+
+              if content != updated:
+                  path.write_text(updated, encoding="utf-8")
+                  print(f"Updated: {filename}")
+
+          update_readme("README.md")
+          update_readme("README.en.md", english=True)
+
+          print(f"Public projects found: {len(projects)}")
+          PY
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if [ -f README.en.md ]; then
+            git add README.en.md
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "docs: automatically update public projects"
+          git push
