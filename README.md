@@ -75,7 +75,52 @@ Meus repositórios públicos, organizados pela atividade mais recente. Clique no
 
 <!-- PROJECTS:START -->
 
-*A lista será preenchida automaticamente pelo GitHub Actions.*
+| Repositórios públicos | Estrelas | Forks |
+| :---: | :---: | :---: |
+| **3** | **7** | **0** |
+
+<details>
+<summary><strong>Kowalski-AI-Agent</strong> · Sem linguagem definida · ⭐ 0</summary>
+
+Kakko is a lightweight, cross\-platform AI agent designed to interact with your computer, automate everyday tasks, manage files, execute commands, and connect to multiple AI providers through a clean and intuitive desktop interface\.
+
+⭐ 0 · Forks: 0
+
+[![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/Kowalski-AI-Agent?style=flat-square&logo=github&label=%C3%9Altimo+commit&color=7c3aed)](https://github.com/theuzzdeveloper/Kowalski-AI-Agent/commits/main/)
+
+[**Abrir repositório**](https://github.com/theuzzdeveloper/Kowalski-AI-Agent) · [Issues](https://github.com/theuzzdeveloper/Kowalski-AI-Agent/issues)
+
+</details>
+
+<details>
+<summary><strong>bytro-agent-cli</strong> · Python · ⭐ 3</summary>
+
+Autonomous integrated terminal AI agent to write code, manage files, control your PC, and automate tasks\.
+
+`Python`
+
+⭐ 3 · Forks: 0
+
+[![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/bytro-agent-cli?style=flat-square&logo=github&label=%C3%9Altimo+commit&color=7c3aed)](https://github.com/theuzzdeveloper/bytro-agent-cli/commits/main/)
+
+[**Abrir repositório**](https://github.com/theuzzdeveloper/bytro-agent-cli) · [Issues](https://github.com/theuzzdeveloper/bytro-agent-cli/issues)
+
+</details>
+
+<details>
+<summary><strong>MoonGUI</strong> · Java · ⭐ 4</summary>
+
+MoonGUI is a simple and easy\-to\-use GUI framework for Lua\. It fills the gap left by Lua's lack of a built\-in graphical interface library\.
+
+`Java` `Lua`
+
+⭐ 4 · Forks: 0
+
+[![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/MoonGUI?style=flat-square&logo=github&label=%C3%9Altimo+commit&color=7c3aed)](https://github.com/theuzzdeveloper/MoonGUI/commits/main/)
+
+[**Abrir repositório**](https://github.com/theuzzdeveloper/MoonGUI) · [Issues](https://github.com/theuzzdeveloper/MoonGUI/issues)
+
+</details>
 
 <!-- PROJECTS:END -->
 
