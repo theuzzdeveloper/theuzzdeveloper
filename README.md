@@ -77,14 +77,14 @@ Meus repositórios públicos, organizados pela atividade mais recente. Clique no
 
 | Repositórios públicos | Estrelas | Forks |
 | :---: | :---: | :---: |
-| **3** | **7** | **0** |
+| **3** | **8** | **0** |
 
 <details>
-<summary><strong>Kowalski-AI-Agent</strong> · Sem linguagem definida · ⭐ 0</summary>
+<summary><strong>Kowalski-AI-Agent</strong> · Sem linguagem definida · ⭐ 1</summary>
 
-Kakko is a lightweight, cross\-platform AI agent designed to interact with your computer, automate everyday tasks, manage files, execute commands, and connect to multiple AI providers through a clean and intuitive desktop interface\.
+An open\-source AI agent that interacts with your computer, automates tasks, and helps you write code\.
 
-⭐ 0 · Forks: 0
+⭐ 1 · Forks: 0
 
 [![Último commit](https://img.shields.io/github/last-commit/theuzzdeveloper/Kowalski-AI-Agent?style=flat-square&logo=github&label=%C3%9Altimo+commit&color=7c3aed)](https://github.com/theuzzdeveloper/Kowalski-AI-Agent/commits/main/)
 
